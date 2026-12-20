@@ -1,1 +1,240 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SISCO AI - Create Without Limits</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+font-family:Arial,sans-serif;
+background:#080b14;
+color:#fff;
+min-height:100vh;
+}
+header{
+height:75px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:0 6%;
+border-bottom:1px solid #202638;
+}
+.logo{font-size:25px;font-weight:800;color:#a78bfa}
+.logo span{color:#fff}
+nav{display:flex;gap:25px;align-items:center}
+nav a{color:#b8bfd0;text-decoration:none;font-size:14px}
+.btn{
+padding:12px 20px;border-radius:9px;
+border:1px solid #7255e8;
+background:#7255e8;color:white;
+font-weight:bold;cursor:pointer;
+}
+.btn:hover{background:#6041d2}
+.hero{
+text-align:center;padding:85px 20px 45px;
+background:radial-gradient(ellipse at top,#25204b 0%,#080b14 65%);
+}
+.tag{
+display:inline-block;padding:9px 15px;
+border:1px solid #55458c;border-radius:30px;
+color:#c4b5fd;font-size:13px;margin-bottom:25px;
+}
+h1{font-size:clamp(38px,7vw,65px);line-height:1.12}
+h1 span{color:#a78bfa}
+.hero p{
+color:#aab2c5;max-width:570px;
+margin:20px auto;line-height:1.7;
+}
+.workspace{
+max-width:950px;margin:15px auto 70px;
+padding:25px;
+background:#111725;border:1px solid #293247;
+border-radius:18px;width:90%;
+}
+.workspace h2{font-size:23px;margin-bottom:8px}
+.subtitle{color:#9ca7bc;font-size:14px;margin-bottom:22px}
+.tabs{display:flex;gap:10px;margin-bottom:20px}
+.tab{
+flex:1;padding:13px 8px;border-radius:9px;
+border:1px solid #343e54;background:#182133;
+color:#dce1ef;cursor:pointer;
+}
+.tab.active{background:#34265e;border-color:#9275f6}
+label{display:block;margin:17px 0 9px;font-size:14px}
+textarea,input{
+width:100%;padding:15px;border-radius:9px;
+border:1px solid #354057;background:#090e19;
+color:white;font-size:15px;outline:none;
+}
+textarea{height:115px;resize:vertical}
+textarea:focus,input:focus{border-color:#9275f6}
+.generate{width:100%;margin-top:18px;padding:16px;font-size:16px}
+.note{font-size:12px;color:#8994a9;margin-top:12px;text-align:center}
+.features{
+max-width:950px;margin:0 auto 70px;
+width:90%;display:grid;
+grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+gap:16px;
+}
+.feature{
+background:#111725;border:1px solid #293247;
+padding:23px;border-radius:13px;
+}
+.feature .icon{font-size:27px;margin-bottom:15px}
+.feature h3{margin-bottom:9px}
+.feature p{font-size:13px;color:#9ca7bc;line-height:1.6}
+footer{
+border-top:1px solid #202638;
+padding:30px;text-align:center;
+color:#8791a5;font-size:13px;
+}
+.modal{
+display:none;position:fixed;inset:0;
+background:#000b;align-items:center;
+justify-content:center;padding:20px;
+}
+.modal-content{
+background:#151c2b;padding:25px;
+border:1px solid #414b62;border-radius:15px;
+width:100%;max-width:380px;
+}
+.modal-content h2{margin-bottom:15px}
+.modal-content input{margin:8px 0}
+.close{float:right;cursor:pointer;color:#aaa}
+@media(max-width:600px){
+nav a{display:none}
+header{padding:0 5%}
+.hero{padding-top:65px}
+.workspace{padding:18px}
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">SISCO <span>AI</span></div>
+<nav>
+<a href="#home">Home</a>
+<a href="#create">Create</a>
+<a href="#features">Features</a>
+<button class="btn" onclick="openModal()">Sign In</button>
+</nav>
+</header>
+
+<section class="hero" id="home">
+<div class="tag">✦ YOUR AI VIDEO CREATION STUDIO</div>
+<h1>Turn Your Ideas Into<br><span>Amazing Videos.</span></h1>
+<p>
+Welcome to SISCO AI. Create videos from your imagination
+using the power of artificial intelligence.
+Your creativity has no limits.
+</p>
+<button class="btn" onclick="document.getElementById('create').scrollIntoView({behavior:'smooth'})">
+Start Creating →
+</button>
+</section>
+
+<section class="workspace" id="create">
+<h2>Create Your Video</h2>
+<p class="subtitle">Choose how you want to bring your ideas to life.</p>
+
+<div class="tabs">
+<button class="tab active" id="textTab" onclick="switchTab('text')">✍️ Text to Video</button>
+<button class="tab" id="imageTab" onclick="switchTab('image')">🖼️ Image to Video</button>
+</div>
+
+<div id="textPanel">
+<label>Describe the video you want to create</label>
+<textarea id="prompt" placeholder="Example: A beautiful cinematic sunset over a futuristic city..."></textarea>
+</div>
+
+<div id="imagePanel" style="display:none">
+<label>Upload an image</label>
+<input type="file" id="imageFile" accept="image/*">
+<p class="note">Choose an image to use as the starting point for your video.</p>
+<label>Describe the movement</label>
+<textarea id="movement" placeholder="Describe how you want your image to move..."></textarea>
+</div>
+
+<button class="btn generate" onclick="generateVideo()">✨ Create My Video</button>
+<p class="note" id="message">Your creative journey starts here.</p>
+</section>
+
+<section class="features" id="features">
+<div class="feature">
+<div class="icon">🎬</div>
+<h3>Text to Video</h3>
+<p>Transform written ideas and stories into video concepts.</p>
+</div>
+<div class="feature">
+<div class="icon">🖼️</div>
+<h3>Image to Video</h3>
+<p>Bring your still images to life with AI-powered motion.</p>
+</div>
+<div class="feature">
+<div class="icon">⚡</div>
+<h3>Easy Creation</h3>
+<p>A simple workspace designed to make video creation easier.</p>
+</div>
+</section>
+
+<footer>
+<strong>SISCO AI</strong><br><br>
+Create Without Limits. Your Imagination, Our Technology.<br><br>
+© 2026 SISCO AI. All rights reserved.
+</footer>
+
+<div class="modal" id="loginModal">
+<div class="modal-content">
+<span class="close" onclick="closeModal()">✕</span>
+<h2>Welcome to SISCO AI</h2>
+<p style="color:#aab2c5;margin-bottom:15px">Sign in or create your account.</p>
+<input type="email" placeholder="Email address">
+<input type="password" placeholder="Password">
+<button class="btn" style="width:100%;margin-top:12px" onclick="alert('Account services will be connected in a future step.')">Continue</button>
+<p class="note">Account registration will be connected in a future step.</p>
+</div>
+</div>
+
+<script>
+function switchTab(type){
+const text=type==='text';
+document.getElementById('textPanel').style.display=text?'block':'none';
+document.getElementById('imagePanel').style.display=text?'none':'block';
+document.getElementById('textTab').classList.toggle('active',text);
+document.getElementById('imageTab').classList.toggle('active',!text);
+document.getElementById('message').textContent='Your creative journey starts here.';
+}
+
+function openModal(){
+document.getElementById('loginModal').style.display='flex';
+}
+function closeModal(){
+document.getElementById('loginModal').style.display='none';
+}
+
+function generateVideo(){
+const textMode=document.getElementById('textPanel').style.display!=='none';
+const prompt=textMode
+?document.getElementById('prompt').value.trim()
+:document.getElementById('movement').value.trim();
+const file=document.getElementById('imageFile').files[0];
+
+if(!prompt){
+alert('Please describe the video you want to create.');
+return;
+}
+if(!textMode&&!file){
+alert('Please upload an image first.');
+return;
+}
+document.getElementById('message').textContent=
+'Your request is ready! AI video generation will be connected in the next development stage.';
+}
+</script>
+
+</body>
+</html>
+
