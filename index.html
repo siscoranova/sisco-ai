@@ -1,240 +1,35 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SISCO AI - Create Without Limits</title>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090b14"><meta name="description" content="SISCO AI — Beyond Media. Beyond Limits. Create AI videos from text and images."><title>SISCO AI — Beyond Media. Beyond Limits.</title>
+<link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/sisco-icon.svg"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{
-font-family:Arial,sans-serif;
-background:#080b14;
-color:#fff;
-min-height:100vh;
-}
-header{
-height:75px;
-display:flex;
-align-items:center;
-justify-content:space-between;
-padding:0 6%;
-border-bottom:1px solid #202638;
-}
-.logo{font-size:25px;font-weight:800;color:#a78bfa}
-.logo span{color:#fff}
-nav{display:flex;gap:25px;align-items:center}
-nav a{color:#b8bfd0;text-decoration:none;font-size:14px}
-.btn{
-padding:12px 20px;border-radius:9px;
-border:1px solid #7255e8;
-background:#7255e8;color:white;
-font-weight:bold;cursor:pointer;
-}
-.btn:hover{background:#6041d2}
-.hero{
-text-align:center;padding:85px 20px 45px;
-background:radial-gradient(ellipse at top,#25204b 0%,#080b14 65%);
-}
-.tag{
-display:inline-block;padding:9px 15px;
-border:1px solid #55458c;border-radius:30px;
-color:#c4b5fd;font-size:13px;margin-bottom:25px;
-}
-h1{font-size:clamp(38px,7vw,65px);line-height:1.12}
-h1 span{color:#a78bfa}
-.hero p{
-color:#aab2c5;max-width:570px;
-margin:20px auto;line-height:1.7;
-}
-.workspace{
-max-width:950px;margin:15px auto 70px;
-padding:25px;
-background:#111725;border:1px solid #293247;
-border-radius:18px;width:90%;
-}
-.workspace h2{font-size:23px;margin-bottom:8px}
-.subtitle{color:#9ca7bc;font-size:14px;margin-bottom:22px}
-.tabs{display:flex;gap:10px;margin-bottom:20px}
-.tab{
-flex:1;padding:13px 8px;border-radius:9px;
-border:1px solid #343e54;background:#182133;
-color:#dce1ef;cursor:pointer;
-}
-.tab.active{background:#34265e;border-color:#9275f6}
-label{display:block;margin:17px 0 9px;font-size:14px}
-textarea,input{
-width:100%;padding:15px;border-radius:9px;
-border:1px solid #354057;background:#090e19;
-color:white;font-size:15px;outline:none;
-}
-textarea{height:115px;resize:vertical}
-textarea:focus,input:focus{border-color:#9275f6}
-.generate{width:100%;margin-top:18px;padding:16px;font-size:16px}
-.note{font-size:12px;color:#8994a9;margin-top:12px;text-align:center}
-.features{
-max-width:950px;margin:0 auto 70px;
-width:90%;display:grid;
-grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
-gap:16px;
-}
-.feature{
-background:#111725;border:1px solid #293247;
-padding:23px;border-radius:13px;
-}
-.feature .icon{font-size:27px;margin-bottom:15px}
-.feature h3{margin-bottom:9px}
-.feature p{font-size:13px;color:#9ca7bc;line-height:1.6}
-footer{
-border-top:1px solid #202638;
-padding:30px;text-align:center;
-color:#8791a5;font-size:13px;
-}
-.modal{
-display:none;position:fixed;inset:0;
-background:#000b;align-items:center;
-justify-content:center;padding:20px;
-}
-.modal-content{
-background:#151c2b;padding:25px;
-border:1px solid #414b62;border-radius:15px;
-width:100%;max-width:380px;
-}
-.modal-content h2{margin-bottom:15px}
-.modal-content input{margin:8px 0}
-.close{float:right;cursor:pointer;color:#aaa}
-@media(max-width:600px){
-nav a{display:none}
-header{padding:0 5%}
-.hero{padding-top:65px}
-.workspace{padding:18px}
-}
-</style>
-</head>
-<body>
-
-<header>
-<div class="logo">SISCO <span>AI</span></div>
-<nav>
-<a href="#home">Home</a>
-<a href="#create">Create</a>
-<a href="#features">Features</a>
-<button class="btn" onclick="openModal()">Sign In</button>
-</nav>
-</header>
-
-<section class="hero" id="home">
-<div class="tag">✦ YOUR AI VIDEO CREATION STUDIO</div>
-<h1>Turn Your Ideas Into<br><span>Amazing Videos.</span></h1>
-<p>
-Welcome to SISCO AI. Create videos from your imagination
-using the power of artificial intelligence.
-Your creativity has no limits.
-</p>
-<button class="btn" onclick="document.getElementById('create').scrollIntoView({behavior:'smooth'})">
-Start Creating →
-</button>
-</section>
-
-<section class="workspace" id="create">
-<h2>Create Your Video</h2>
-<p class="subtitle">Choose how you want to bring your ideas to life.</p>
-
-<div class="tabs">
-<button class="tab active" id="textTab" onclick="switchTab('text')">✍️ Text to Video</button>
-<button class="tab" id="imageTab" onclick="switchTab('image')">🖼️ Image to Video</button>
-</div>
-
-<div id="textPanel">
-<label>Describe the video you want to create</label>
-<textarea id="prompt" placeholder="Example: A beautiful cinematic sunset over a futuristic city..."></textarea>
-</div>
-
-<div id="imagePanel" style="display:none">
-<label>Upload an image</label>
-<input type="file" id="imageFile" accept="image/*">
-<p class="note">Choose an image to use as the starting point for your video.</p>
-<label>Describe the movement</label>
-<textarea id="movement" placeholder="Describe how you want your image to move..."></textarea>
-</div>
-
-<button class="btn generate" onclick="generateVideo()">✨ Create My Video</button>
-<p class="note" id="message">Your creative journey starts here.</p>
-</section>
-
-<section class="features" id="features">
-<div class="feature">
-<div class="icon">🎬</div>
-<h3>Text to Video</h3>
-<p>Transform written ideas and stories into video concepts.</p>
-</div>
-<div class="feature">
-<div class="icon">🖼️</div>
-<h3>Image to Video</h3>
-<p>Bring your still images to life with AI-powered motion.</p>
-</div>
-<div class="feature">
-<div class="icon">⚡</div>
-<h3>Easy Creation</h3>
-<p>A simple workspace designed to make video creation easier.</p>
-</div>
-</section>
-
-<footer>
-<strong>SISCO AI</strong><br><br>
-Create Without Limits. Your Imagination, Our Technology.<br><br>
-© 2026 SISCO AI. All rights reserved.
-</footer>
-
-<div class="modal" id="loginModal">
-<div class="modal-content">
-<span class="close" onclick="closeModal()">✕</span>
-<h2>Welcome to SISCO AI</h2>
-<p style="color:#aab2c5;margin-bottom:15px">Sign in or create your account.</p>
-<input type="email" placeholder="Email address">
-<input type="password" placeholder="Password">
-<button class="btn" style="width:100%;margin-top:12px" onclick="alert('Account services will be connected in a future step.')">Continue</button>
-<p class="note">Account registration will be connected in a future step.</p>
-</div>
-</div>
-
+:root{color-scheme:dark;--bg:#080b14;--panel:#111725;--line:#293247;--muted:#9ca7bc;--text:#f8fafc;--purple:#7955ef;--purple2:#a78bfa}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -10%,#25204b 0%,var(--bg) 45%);color:var(--text);font:15px Inter,system-ui,Arial,sans-serif;min-height:100vh}button,input,textarea,select{font:inherit}button{cursor:pointer}a{color:#c4b5fd;text-decoration:none}.wrap{max-width:1100px;margin:auto;padding:0 20px}header{height:72px;border-bottom:1px solid #ffffff12;display:flex;align-items:center;justify-content:space-between}.logo{font-size:23px;font-weight:850;letter-spacing:-1px;color:var(--purple2)}.logo span{color:white}nav{display:flex;gap:18px;align-items:center}nav a{color:#c1c8d7;font-size:14px}.btn{border:1px solid #8b6cf2;background:var(--purple);color:white;border-radius:10px;padding:11px 17px;font-weight:700}.btn:hover{filter:brightness(1.1)}.ghost{background:#1a2233;border-color:#36425a}.small{padding:8px 12px;font-size:13px}.hero{text-align:center;padding:70px 0 34px}.tag{display:inline-block;border:1px solid #66549e;border-radius:40px;padding:9px 15px;color:#c4b5fd;font-size:12px;letter-spacing:.06em}.hero h1{font-size:clamp(38px,7vw,64px);line-height:1.08;letter-spacing:-2px;margin:24px 0 16px}.gradient{background:linear-gradient(90deg,#a78bfa,#e0c9ff);color:transparent;background-clip:text}.hero p{max-width:620px;margin:0 auto 24px;color:#aab2c5;line-height:1.75}.panel{background:linear-gradient(145deg,#141c2b,#101624);border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 18px 60px #0003}.studio{max-width:850px;margin:28px auto 60px}.panel h2{margin:0 0 8px;font-size:23px}.muted{color:var(--muted)}.tabs{display:flex;gap:10px;margin:20px 0}.tab{flex:1;border:1px solid #354057;background:#1a2233;color:#dce1ef;padding:12px;border-radius:9px}.tab.active{background:#34265e;border-color:#9275f6}label{display:block;font-size:14px;margin:16px 0 8px;color:#dce1ef}input,textarea,select{width:100%;padding:13px 14px;border:1px solid #354057;background:#090e19;color:white;border-radius:9px;outline:none}textarea{min-height:105px;resize:vertical}input:focus,textarea:focus,select:focus{border-color:#9275f6}.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.full{width:100%;margin-top:18px;padding:14px}.note{text-align:center;color:#8994a9;font-size:12px;line-height:1.5;margin:12px 0 0}.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px;margin:0 auto 65px}.feature{padding:20px;border:1px solid var(--line);background:#111725;border-radius:14px}.feature h3{margin:8px 0}.feature p{color:var(--muted);font-size:13px;line-height:1.6}.modal{position:fixed;inset:0;background:#000c;display:none;align-items:center;justify-content:center;padding:18px;z-index:10}.modal.show{display:flex}.modalbox{width:min(100%,430px);position:relative}.close{position:absolute;right:18px;top:15px;border:0;background:none;color:#aab2c5;font-size:24px}.switch{display:flex;gap:10px;margin:18px 0}.switch button{flex:1}.msg{padding:11px 13px;border-radius:9px;background:#1b2540;color:#dbeafe;font-size:13px;margin:12px 0;display:none}.msg.show{display:block}.msg.error{background:#3b1824;color:#fecdd3}.msg.success{background:#12352e;color:#a7f3d0}.hidden{display:none!important}.dash{max-width:1000px;margin:30px auto 60px}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}.stat{padding:17px;border:1px solid var(--line);border-radius:12px;background:#101827}.stat b{font-size:25px;display:block;margin-top:7px}.videoitem{border:1px solid var(--line);padding:14px;border-radius:12px;margin-top:10px;background:#101827}.videoitem a{display:inline-block;margin-top:8px}.pill{font-size:11px;padding:4px 8px;border-radius:20px;background:#28224a;color:#c4b5fd}.accountbar{display:flex;gap:10px;align-items:center}.accountbar span{font-size:13px;color:#c4b5fd}.footer{text-align:center;border-top:1px solid #ffffff12;color:#8994a9;padding:30px 12px;font-size:13px}@media(max-width:650px){header{height:auto;min-height:65px;gap:10px}nav{gap:9px}nav a{display:none}.hero{padding:55px 0 25px}.panel{padding:18px}.row{grid-template-columns:1fr}.accountbar span{display:none}}
+</style></head>
+<body><header><div class="wrap" style="display:flex;align-items:center;justify-content:space-between;width:100%"><a class="logo" href="#home">SISCO <span>AI</span></a><nav><a href="#home">Home</a><a href="#studio">Create</a><a href="#features">Features</a><span id="accountbar" class="accountbar hidden"><span id="accountemail"></span><button class="btn ghost small" id="dashboardBtn">My Studio</button><button class="btn ghost small" id="logoutBtn">Sign out</button></span><button class="btn small" id="signinBtn">Sign In</button></nav></div></header>
+<main class="wrap"><section class="hero" id="home"><span class="tag">✦ YOUR AI VIDEO CREATION STUDIO</span><h1>Turn Your Ideas Into<br><span class="gradient">Amazing Videos.</span></h1><p>Welcome to SISCO AI. Create videos from your imagination using artificial intelligence. Your creativity has no limits.</p><button class="btn" id="startBtn">Start Creating →</button></section>
+<section class="panel studio" id="studio"><h2>Create Your Video</h2><p class="muted">Describe your idea or bring a still image to life.</p><div class="tabs"><button class="tab active" id="textTab">✍️ Text to Video</button><button class="tab" id="imageTab">🖼️ Image to Video</button></div><div id="textPanel"><label for="prompt">Describe the video you want to create</label><textarea id="prompt" maxlength="2000" placeholder="Example: A cinematic sunset over a futuristic city, camera slowly flying between glowing skyscrapers..."></textarea></div><div id="imagePanel" class="hidden"><label for="imageFile">Upload an image</label><input type="file" id="imageFile" accept="image/*"><label for="movement">Describe the movement</label><textarea id="movement" maxlength="2000" placeholder="Describe how you want your image to move..."></textarea></div><div class="row"><div><label for="duration">Video duration</label><select id="duration"><option value="5">5 seconds</option><option value="8">8 seconds</option><option value="10">10 seconds</option></select></div><div><label for="aspect">Aspect ratio</label><select id="aspect"><option>16:9</option><option>9:16</option><option>1:1</option></select></div></div><label for="style">Visual style</label><select id="style"><option value="cinematic">Cinematic</option><option value="realistic">Realistic</option><option value="anime">Anime</option><option value="3d">3D animation</option><option value="documentary">Documentary</option></select><button class="btn full" id="generateBtn">✨ Generate AI Video</button><div id="status" class="msg"></div><p class="note">Three free AI generation attempts per account per UTC day. No subscriptions, paid fallback or automatic charges. Free GPU availability is not guaranteed.</p></section>
+<section id="dashboard" class="dash hidden"><div class="panel"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><div><h2>My Studio</h2><p class="muted" id="welcome"></p></div><span class="pill" id="rolePill">CREATOR</span></div><div class="stats"><div class="stat"><span class="muted">Saved videos</span><b id="videoCount">0</b></div><div class="stat"><span class="muted">Free AI attempts today</span><b id="creditCount">3</b></div></div><h3>My video history</h3><div id="history"><p class="muted">No videos yet.</p></div><div id="adminPanel" class="hidden" style="margin-top:25px"><h3>Owner overview</h3><div class="stats"><div class="stat">Users<b id="usersCount">—</b></div><div class="stat">Videos<b id="adminVideos">—</b></div><div class="stat">AI videos<b id="aiVideos">—</b></div></div></div></div></section>
+<section class="features" id="features"><div class="feature"><div>🎬</div><h3>Text to Video</h3><p>Turn a written prompt into a generated video when the free GPU service is available.</p></div><div class="feature"><div>🖼️</div><h3>Image to Video</h3><p>Animate a source image with a motion description using the connected generation engine.</p></div><div class="feature"><div>🔒</div><h3>Private Library</h3><p>Your account and saved video records are protected by Supabase authentication and row-level security.</p></div></section></main><footer class="footer">SISCO AI · BEYOND MEDIA. BEYOND LIMITS. · © 2026</footer>
+<div class="modal" id="authModal"><div class="panel modalbox"><button class="close" id="closeModal" aria-label="Close">×</button><h2 id="authTitle">Welcome to SISCO AI</h2><p class="muted" id="authSubtitle">Sign in or create your free account.</p><div class="switch"><button class="btn small" id="loginMode">Sign In</button><button class="btn ghost small" id="registerMode">Create Account</button></div><div id="authMsg" class="msg"></div><form id="authForm"><label for="authEmail">Email address</label><input type="email" id="authEmail" autocomplete="email" required><label for="authPassword">Password</label><input type="password" id="authPassword" minlength="8" autocomplete="current-password" required><button class="btn full" id="authSubmit" type="submit">Continue</button></form><button class="btn ghost full" id="forgotBtn" type="button">Forgot password?</button><p class="note">By registering, you agree to use SISCO AI only for content you own or have permission to use.</p></div></div>
 <script>
-function switchTab(type){
-const text=type==='text';
-document.getElementById('textPanel').style.display=text?'block':'none';
-document.getElementById('imagePanel').style.display=text?'none':'block';
-document.getElementById('textTab').classList.toggle('active',text);
-document.getElementById('imageTab').classList.toggle('active',!text);
-document.getElementById('message').textContent='Your creative journey starts here.';
-}
-
-function openModal(){
-document.getElementById('loginModal').style.display='flex';
-}
-function closeModal(){
-document.getElementById('loginModal').style.display='none';
-}
-
-function generateVideo(){
-const textMode=document.getElementById('textPanel').style.display!=='none';
-const prompt=textMode
-?document.getElementById('prompt').value.trim()
-:document.getElementById('movement').value.trim();
-const file=document.getElementById('imageFile').files[0];
-
-if(!prompt){
-alert('Please describe the video you want to create.');
-return;
-}
-if(!textMode&&!file){
-alert('Please upload an image first.');
-return;
-}
-document.getElementById('message').textContent=
-'Your request is ready! AI video generation will be connected in the next development stage.';
-}
-</script>
-
-</body>
-</html>
-
+const SUPABASE_URL='https://etwmxiwjufetfzqkrgrd.supabase.co';
+const SUPABASE_KEY='sb_publishable_MD1HzaPJSLDSj2wOnqCX9w_4i46ZdK4';
+const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+const $=id=>document.getElementById(id);let mode='login',videoMode='text',session=null,pollTimer=null;
+function showMsg(el,text,type=''){el.textContent=text;el.className='msg show '+type}function hideMsg(el){el.className='msg'}function setBusy(el,busy,label){el.disabled=busy;el.textContent=busy?'Please wait…':label}
+function openAuth(next='login'){setMode(next);$('authModal').classList.add('show')}function closeAuth(){$('authModal').classList.remove('show')}
+function setMode(next){mode=next;$('authTitle').textContent=next==='login'?'Welcome back':'Create your SISCO AI account';$('authSubtitle').textContent=next==='login'?'Sign in to continue to your studio.':'Create a free account. Email verification may be required.';$('authSubmit').textContent=next==='login'?'Sign In':'Create Free Account';$('forgotBtn').classList.toggle('hidden',next!=='login');$('loginMode').className='btn small '+(next==='login'?'':'ghost');$('registerMode').className='btn small '+(next==='register'?'':'ghost');$('authPassword').autocomplete=next==='login'?'current-password':'new-password';hideMsg($('authMsg'))}
+$('signinBtn').onclick=()=>openAuth('login');$('startBtn').onclick=()=>session?$('studio').scrollIntoView({behavior:'smooth'}):openAuth('register');$('closeModal').onclick=closeAuth;$('loginMode').onclick=()=>setMode('login');$('registerMode').onclick=()=>setMode('register');$('dashboardBtn').onclick=()=>{closeAuth();showDashboard()};$('logoutBtn').onclick=async()=>{await sb.auth.signOut();location.hash='home';await refreshAuth()};
+$('authForm').addEventListener('submit',async e=>{e.preventDefault();const email=$('authEmail').value.trim(),password=$('authPassword').value;setBusy($('authSubmit'),true,mode==='login'?'Sign In':'Create Free Account');hideMsg($('authMsg'));try{if(mode==='register'){if(password.length<8)throw new Error('Use a password with at least 8 characters.');const {data,error}=await sb.auth.signUp({email,password,options:{data:{full_name:email.split('@')[0]}}});if(error)throw error;if(!data.session){showMsg($('authMsg'),'Account created. Check your email and confirm your address, then return here to sign in.','success');return;}showMsg($('authMsg'),'Account created successfully.','success');}else{const {error}=await sb.auth.signInWithPassword({email,password});if(error)throw error;closeAuth();}}catch(err){showMsg($('authMsg'),err.message||'Authentication failed.','error')}finally{setBusy($('authSubmit'),false,mode==='login'?'Sign In':'Create Free Account')}});
+$('forgotBtn').onclick=async()=>{const email=$('authEmail').value.trim();if(!email){showMsg($('authMsg'),'Enter your email address first.','error');return}const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:location.origin});showMsg($('authMsg'),error?error.message:'Password reset instructions have been sent if that account exists.',error?'error':'success')};
+$('textTab').onclick=()=>switchVideoMode('text');$('imageTab').onclick=()=>switchVideoMode('image');function switchVideoMode(m){videoMode=m;$('textPanel').classList.toggle('hidden',m!=='text');$('imagePanel').classList.toggle('hidden',m!=='image');$('textTab').classList.toggle('active',m==='text');$('imageTab').classList.toggle('active',m==='image')}
+function functionUrl(){return SUPABASE_URL+'/functions/v1/generate-video'}async function api(path='',init={}){const {data}=await sb.auth.getSession();if(!data.session)throw new Error('Please sign in first.');const res=await fetch(functionUrl()+path,{...init,headers:{Authorization:'Bearer '+data.session.access_token,Apikey:SUPABASE_KEY,'Content-Type':'application/json',...(init.headers||{})}});const body=await res.json().catch(()=>({}));if(!res.ok)throw new Error(body.error||'Generation service error ('+res.status+').');return body}
+function fileAsDataUrl(file){return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(file)})}
+$('generateBtn').onclick=async()=>{if(!session){openAuth('login');return}const prompt=(videoMode==='text'?$('prompt').value:$('movement').value).trim();if(!prompt){showMsg($('status'),'Please describe your video.','error');return}let image=null;if(videoMode==='image'){const f=$('imageFile').files[0];if(!f){showMsg($('status'),'Please choose an image first.','error');return}if(f.size>5*1024*1024){showMsg($('status'),'Please use an image smaller than 5 MB.','error');return}image=await fileAsDataUrl(f)}setBusy($('generateBtn'),true,'Connecting to free AI service…');try{const result=await api('',{method:'POST',body:JSON.stringify({prompt,image,duration:Number($('duration').value),aspect:$('aspect').value,style:$('style').value})});showMsg($('status'),'Your request is queued. Remaining attempts today: '+(result.quota?.attemptsRemaining??'—')+'.','success');await pollJob(result.id,prompt)}catch(err){showMsg($('status'),err.message,'error')}finally{setBusy($('generateBtn'),false,'✨ Generate AI Video')}};
+async function pollJob(id,prompt){if(pollTimer)clearInterval(pollTimer);let tries=0;const check=async()=>{tries++;try{const s=await api('?job='+encodeURIComponent(id));if(s.status==='completed'||s.status==='succeeded'||s.status==='success'){clearInterval(pollTimer);pollTimer=null;if(s.videoUrl){const {error}=await sb.from('videos').insert({user_id:session.user.id,prompt,status:'completed',video_url:s.videoUrl,engine:'ai'});if(error)console.warn(error)}showMsg($('status'),s.videoUrl?'Your AI video is ready. Check your video history below.':'Generation completed, but the service did not provide a video link.','success');await loadDashboard();return}if(s.status==='failed'||s.status==='error'){clearInterval(pollTimer);pollTimer=null;showMsg($('status'),s.error||'The GPU service could not complete this video.','error');return}showMsg($('status'),'Generating… '+(s.progress!=null?s.progress+'%':'Please wait')+'.','');if(tries>=120){clearInterval(pollTimer);pollTimer=null;showMsg($('status'),'This job is taking longer than expected. You can check your history later.','error')}}catch(err){if(tries>=3){clearInterval(pollTimer);pollTimer=null;showMsg($('status'),err.message,'error')}}};await check();if(pollTimer===null&&tries<120)pollTimer=setInterval(check,5000)}
+async function refreshAuth(){const {data}=await sb.auth.getSession();session=data.session;$('signinBtn').classList.toggle('hidden',!!session);$('accountbar').classList.toggle('hidden',!session);$('accountemail').textContent=session?.user?.email||'';if(session)await loadDashboard()}
+async function loadDashboard(){if(!session)return;const [v,p,u]=await Promise.all([sb.from('videos').select('*').order('created_at',{ascending:false}).limit(50),sb.from('profiles').select('role,full_name,username').eq('id',session.user.id).maybeSingle(),sb.from('video_generation_usage').select('attempts').eq('user_id',session.user.id).eq('usage_date',new Date().toISOString().slice(0,10)).maybeSingle()]);const videos=v.data||[];$('videoCount').textContent=videos.length;$('creditCount').textContent=Math.max(0,3-(u.data?.attempts||0));$('rolePill').textContent=(p.data?.role||'user').replace('_',' ').toUpperCase();$('welcome').textContent='Signed in as '+session.user.email;$('history').innerHTML=videos.length?videos.map(item=>'<div class="videoitem"><div style="display:flex;justify-content:space-between;gap:10px"><b>'+escapeHtml(item.prompt||'Untitled video')+'</b><span class="pill">'+escapeHtml(item.status||'saved')+'</span></div><small class="muted">'+new Date(item.created_at).toLocaleString()+'</small>'+(item.video_url?'<br><a href="'+safeUrl(item.video_url)+'" target="_blank" rel="noopener">Open video ↗</a>':'')+'</div>').join(''):'<p class="muted">No videos saved yet.</p>';if(p.data?.role==='master_admin'||session.user.email?.toLowerCase()==='siscoranova@gmail.com'){$('adminPanel').classList.remove('hidden');const [users,all,ai]=await Promise.all([sb.from('profiles').select('id',{count:'exact',head:true}),sb.from('videos').select('id',{count:'exact',head:true}),sb.from('videos').select('id',{count:'exact',head:true}).eq('engine','ai')]);$('usersCount').textContent=users.count??'—';$('adminVideos').textContent=all.count??'—';$('aiVideos').textContent=ai.count??'—'}else $('adminPanel').classList.add('hidden')}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}function safeUrl(s){try{const u=new URL(s);return u.protocol==='https:'?u.href:'#'}catch{return '#'}}function showDashboard(){if(!session){openAuth('login');return}$('dashboard').classList.remove('hidden');$('dashboard').scrollIntoView({behavior:'smooth'});loadDashboard()}
+sb.auth.onAuthStateChange((_event,next)=>{session=next;refreshAuth()});refreshAuth();if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
+</script></body></html>
