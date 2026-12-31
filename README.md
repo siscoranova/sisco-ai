@@ -1,20 +1,29 @@
-# SISCO AI
+---
+title: SISCO AI Free GPU Prototype
+emoji: 🎬
+colorFrom: purple
+colorTo: indigo
+sdk: gradio
+sdk_version: 5.50.0
+app_file: app.py
+pinned: false
+---
 
-BEYOND MEDIA. BEYOND LIMITS.
+# SISCO AI — Free GPU Prototype
 
-SISCO AI is a mobile-friendly video-creation web app using Supabase Auth and a server-side Supabase Edge Function for video generation.
+Experimental text-to-video inference using the Apache-2.0 Wan2.1 T2V 1.3B Diffusers model.
 
-## Current capabilities
-- Email/password registration and sign-in, email confirmation flow, password reset
-- Private signed-in workspace, video job submission and status polling
-- Server-enforced maximum of three free AI generation attempts per user per UTC day
-- No paid provider fallback, payment collection or automatic charges
-- PWA install manifest and offline app-shell cache
+## Important
+- This is a prototype, not the production SISCO AI API.
+- Select Hugging Face **ZeroGPU** hardware in the Space settings after the account becomes eligible.
+- Free personal accounts must be in good standing, have a verified email, and be older than 30 days to host ZeroGPU Spaces.
+- Free Hugging Face accounts currently receive 5 minutes of ZeroGPU usage per day. Availability and queue times are not guaranteed.
+- One generation may use a substantial part or all of the daily quota.
+- The current prototype supports text-to-video only, landscape 480p output, and short clips.
+- Do not add paid hardware or paid inference providers. No paid fallback is configured.
 
-## Required deployment configuration
-- Supabase project URL and publishable key are configured in the static frontend.
-- Supabase Edge Function `generate-video` must have its platform-provided service-role environment variables.
-- Real AI generation remains unavailable until `VIDEO_API_ENDPOINT` and `VIDEO_API_KEY` are configured to a running free GPU backend. No paid fallback is used.
-- Register and verify the owner account `siscoranova@gmail.com` to activate owner dashboard visibility.
+## Model
+Wan-AI/Wan2.1-T2V-1.3B-Diffusers (Apache-2.0).
 
-This repository currently deploys a static HTML application. A native signed Android APK/AAB requires a separate packaging and signing release.
+## SISCO AI integration
+The current Supabase `generate-video` function still expects the legacy Colab FastAPI job contract. Do not point `VIDEO_API_ENDPOINT` at this Gradio Space directly. A secure server-side Gradio adapter, authenticated job polling, MP4 retrieval, and storage integration must be implemented and tested before production use.
