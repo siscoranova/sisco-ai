@@ -28,7 +28,7 @@ Build a server-side adapter between Supabase and the Gradio Space. Never put a H
 ## Free-service constraints
 
 - No paid API, paid fallback, automatic billing, or automatic top-up.
-- Hug2.1 ZeroGPU access and daily quota are best-effort prototype capacity, not a promise of unlimited production throughput.
+- Wan2.1 ZeroGPU access and daily quota are best-effort prototype capacity, not a promise of unlimited production throughput.
 - Do not mark the integration production-ready until a real Wan-generated MP4 completes the full authenticated app flow and passes the security tests.
 
 ## Next external prerequisite
