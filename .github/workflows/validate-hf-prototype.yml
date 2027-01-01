@@ -1,6 +1,8 @@
 name: Validate Hugging Face prototype
 
 on:
+  push:
+    branches: ["hf-zerogpu-prep"]
   pull_request:
     paths:
       - "app.py"
