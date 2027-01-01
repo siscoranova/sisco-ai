@@ -1,0 +1,40 @@
+name: Validate Hugging Face prototype
+
+on:
+  push:
+    branches: ["hf-zerogpu-prep"]
+  pull_request:
+    paths:
+      - "app.py"
+      - "requirements.txt"
+      - "docs/**"
+      - "tests/**"
+      - ".github/workflows/validate-hf-prototype.yml"
+  workflow_dispatch:
+
+jobs:
+  syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Compile Python source
+        run: python -m py_compile app.py
+      - name: Run prototype safety and contract tests
+        run: python -m unittest discover -s tests -v
+      - name: Check required dependency declarations
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          required = {"gradio", "spaces", "diffusers", "transformers", "accelerate", "safetensors", "imageio-ffmpeg"}
+          lines = [line.strip() for line in Path("requirements.txt").read_text().splitlines() if line.strip()]
+          declared = {line.split("=", 1)[0].split(">", 1)[0].split("<", 1)[0].strip() for line in lines}
+          missing = required - declared
+          if missing:
+              raise SystemExit(f"Missing dependencies: {sorted(missing)}")
+          print("All required dependencies are declared.")
+          PY
